@@ -1,0 +1,137 @@
+/* =========================================
+   STYLE.CSS - KOPI SENJA
+   File ini berisi style kustom yang tidak dicover oleh Tailwind CSS
+   ========================================= */
+
+/* 1. IMPORT FONT DARI GOOGLE FONTS */
+/* Playfair Display untuk judul (kesan elegan), Lato untuk teks body (kesan modern) */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Lato', sans-serif; /* Menggunakan Lato sebagai font utama */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif; /* Menggunakan Playfair Display untuk semua heading */
+}
+
+/* 2. KUSTOMISASI SCROLLBAR (Batang Gulir) */
+::-webkit-scrollbar {
+    width: 8px; /* Lebar scrollbar */
+}
+
+::-webkit-scrollbar-track {
+    background: #111; /* Warna track (jalur) scrollbar */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #6F4E37; /* Warna handle scrollbar (Coklat Kopi) */
+    border-radius: 4px; /* Membuat sudut handle membulat */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #8B5E3C; /* Warna handle saat di-hover (lebih terang) */
+}
+
+/* 3. UTILITY KECIL */
+/* Menghilangkan panah input type number */
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}
+
+/* =========================================
+   4. PRELOADER ANIMATION (Animasi Loading)
+   ========================================= */
+
+/* Cangkir Kopi */
+.cup {
+    height: 100px;
+    width: 100px;
+    border: 6px solid #F5EBDD; /* Warna garis cangkir (krem) */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 0px 0px 50px 50px; /* Membuat bentuk setengah lingkaran bawah */
+    background: #6F4E37; /* Warna isi cangkir (kopi) */
+    box-shadow: 0 0 0 6px #6F4E37; /* Efek shadow luar */
+    /* Membuat motif gelombang di dalam cangkir menggunakan SVG data URI */
+    background-image: url('data:image/svg+xml;utf8,%3csvg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"%3e%3cpath d="M20 0C20 0 25 20 40 20C55 20 60 0 60 0" stroke="%23F5EBDD" stroke-width="3" stroke-linecap="round"/%3e%3cpath d="M40 0C40 0 45 20 60 20C75 20 80 0 80 0" stroke="%23F5EBDD" stroke-width="3" stroke-linecap="round"/%3e%3c/svg%3e');
+    background-repeat: no-repeat;
+    background-position: 0 10px;
+    animation: fillCup 2s infinite; /* Menjalankan animasi 'fillCup' */
+}
+
+/* Gagang Cangkir */
+.handle {
+    height: 40px;
+    width: 25px;
+    background-color: transparent;
+    border: 6px solid #6F4E37;
+    position: relative;
+    left: 106px; /* Posisi di sebelah kanan cangkir */
+    top: -2px;
+    border-radius: 0px 25px 50px 0px; /* Bentuk gagang melengkung */
+}
+
+/* Uap Kopi (Steam) */
+.steam {
+    position: absolute;
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: #fff;
+    top: -50px;
+    left: 25px;
+    opacity: 0;
+    z-index: 0;
+    filter: blur(8px); /* Membuat efek blur agar terlihat seperti asap */
+    animation: steam 2s infinite; /* Menjalankan animasi 'steam' */
+}
+
+/* Definisi Keyframes untuk Animasi Steam */
+@keyframes steam {
+    0% { transform: translateY(0) scale(1); opacity: 0.8; }
+    100% { transform: translateY(-50px) scale(2); opacity: 0; }
+}
+
+/* =========================================
+   5. FLOATING PARTICLES (Partikel Melayang)
+   ========================================= */
+.floating-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none; /* Agar tidak mengganggu klik pada elemen di bawahnya */
+}
+
+.particle {
+    position: absolute;
+    bottom: -100px; /* Mulai dari bawah layar */
+    background-color: rgba(111, 78, 55, 0.1); /* Warna kopi transparan */
+    border-radius: 50%;
+    animation: floatUp 25s infinite linear; /* Animasi melayang ke atas */
+}
+
+/* Variasi ukuran dan posisi partikel agar terlihat natural */
+.particle:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-duration: 25s; animation-delay: 0s; }
+.particle:nth-child(2) { width: 40px; height: 40px; left: 20%; animation-duration: 30s; animation-delay: 2s; }
+.particle:nth-child(3) { width: 60px; height: 60px; left: 35%; animation-duration: 35s; animation-delay: 4s; }
+.particle:nth-child(4) { width: 90px; height: 90px; left: 50%; animation-duration: 40s; animation-delay: 0s; }
+.particle:nth-child(5) { width: 30px; height: 30px; left: 65%; animation-duration: 28s; animation-delay: 0s; }
+.particle:nth-child(6) { width: 70px; height: 70px; left: 80%; animation-duration: 32s; animation-delay: 3s; }
+
+/* Definisi Keyframes untuk Partikel Melayang */
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.5; }
+    80% { opacity: 0.2; }
+    100% { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+}

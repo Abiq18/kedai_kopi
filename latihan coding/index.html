@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja - Nikmati Kopi Terbaik</title>
+    
+    <!-- 1. INTEGRASI TAILWIND CSS (Library CSS Utility-First) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Integrasi AOS (Animate On Scroll) CSS untuk animasi scroll -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Link ke file CSS kustom (style.css) untuk style tambahan -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 2. KONFIGURASI TEMA TAILWIND -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            DEFAULT: '#6F4E37', // Warna utama kopi
+                            light: '#8B5E3C',   // Versi lebih terang
+                            dark: '#4A3424',    // Versi lebih gelap
+                        },
+                        cream: '#F5EBDD', // Warna krem untuk background lembut
+                        dark: '#1F1F1F',  // Warna gelap pengganti hitam pekat
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'], // Font untuk judul
+                        sans: ['Lato', 'sans-serif'],        // Font untuk teks biasa
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Integrasi Icon Library (Lucide) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-cream text-dark antialiased overflow-x-hidden">
+
+    <!-- ================= PRELOADER (Layar Loading) ================= -->
+    <!-- Tampil saat pertama kali dibuka, menutup konten utama sejenak -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-cream flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative w-32 h-32 mb-4">
+            <div class="cup">
+                <div class="handle"></div>
+            </div>
+            <div class="steam"></div>
+        </div>
+        <h2 class="text-2xl font-serif text-coffee animate-pulse tracking-[0.5em] font-bold">KOPI SENJA</h2>
+    </div>
+
+    <!-- ================= NAVBAR SECTION (Menu Navigasi Atas) ================= -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 supports-[backdrop-filter]:bg-dark/80 backdrop-blur-md bg-dark/90 text-cream border-b border-white/10">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo Brand -->
+            <a href="#" class="text-2xl font-bold tracking-wider text-coffee font-serif flex items-center gap-2">
+                <i data-lucide="coffee" class="w-8 h-8"></i> KOPI SENJA
+            </a>
+            
+            <!-- Menu Desktop (Hidden di Mobile) -->
+            <div class="hidden md:flex space-x-8 items-center font-medium">
+                <a href="#home" class="hover:text-coffee transition-colors relative group">Home
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-coffee transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#about" class="hover:text-coffee transition-colors relative group">About Us
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-coffee transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#features" class="hover:text-coffee transition-colors relative group">Features
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-coffee transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#menu" class="hover:text-coffee transition-colors relative group">Menu
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-coffee transition-all group-hover:w-full"></span>
+                </a>
+                <a href="#location" class="hover:text-coffee transition-colors relative group">Location
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-coffee transition-all group-hover:w-full"></span>
+                </a>
+                <!-- Tombol CTA Pesan -->
+                <a href="#menu" class="bg-coffee hover:bg-white hover:text-coffee text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-coffee/50">Pesan Sekarang</a>
+            </div>
+
+            <!-- Tombol Hamburger Mobile -->
+            <button id="menu-btn" class="md:hidden focus:outline-none hover:text-coffee transition-colors">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Dropdown untuk HP) -->
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full left-0 top-full bg-dark/95 backdrop-blur-xl border-t border-gray-800 shadow-2xl origin-top transition-all duration-300">
+            <div class="flex flex-col p-6 space-y-4 text-center">
+                <a href="#home" class="mobile-nav-link text-lg hover:text-coffee transition-colors">Home</a>
+                <a href="#about" class="mobile-nav-link text-lg hover:text-coffee transition-colors">About Us</a>
+                <a href="#features" class="mobile-nav-link text-lg hover:text-coffee transition-colors">Features</a>
+                <a href="#menu" class="mobile-nav-link text-lg hover:text-coffee transition-colors">Menu</a>
+                <a href="#location" class="mobile-nav-link text-lg hover:text-coffee transition-colors">Location</a>
+                <a href="#menu" class="mobile-nav-link bg-coffee text-white px-5 py-2 rounded-full inline-block mx-auto shadow-md">Pesan Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION (Tampilan Awal) ================= -->
+    <section id="home" class="relative h-screen flex items-center justify-center bg-dark overflow-hidden">
+        <!-- Background Image dengan Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1920&q=80" alt="Coffee Background" class="w-full h-full object-cover opacity-60 animate-scale-slow">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-dark"></div>
+        </div>
+        
+        <!-- Efek Partikel Melayang (Floating Particles) -->
+        <div class="floating-container">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <!-- Konten Hero Teks Tengah -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-16" data-aos="zoom-in" data-aos-duration="1000">
+            <span class="text-coffee font-bold tracking-[0.3em] uppercase mb-4 block" data-aos="fade-down" data-aos-delay="200">Classic & Modern</span>
+            <h1 class="text-5xl md:text-8xl font-bold text-cream mb-8 leading-tight drop-shadow-lg font-serif">
+                Nikmati Kopi Terbaik <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-coffee to-amber-700">Setiap Hari</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-2xl mb-10 max-w-2xl mx-auto font-light leading-relaxed" data-aos="fade-up" data-aos-delay="400">
+                Rasakan kehangatan dalam setiap cangkir. Biji kopi pilihan yang diseduh dengan hati untuk menemani momen berhargamu.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="600">
+                <a href="#menu" class="inline-block bg-coffee hover:bg-white hover:text-coffee text-white text-lg font-semibold px-10 py-4 rounded-full transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-coffee/50">
+                    Lihat Menu
+                </a>
+                <a href="#about" class="inline-block border-2 border-white text-white hover:bg-white hover:text-dark text-lg font-semibold px-10 py-4 rounded-full transition-all duration-300 transform hover:-translate-y-1 backdrop-blur-sm">
+                    Tentang Kami
+                </a>
+            </div>
+        </div>
+        
+        <!-- Indikator Scroll Bawah -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i data-lucide="chevron-down" class="w-10 h-10"></i>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION (Tentang Kami) ================= -->
+    <section id="about" class="py-24 bg-cream relative overflow-hidden">
+        <!-- Elemen Dekoratif Background -->
+        <div class="absolute -top-20 -right-20 w-64 h-64 bg-coffee/5 rounded-full blur-3xl"></div>
+        <div class="absolute top-40 -left-20 w-96 h-96 bg-coffee/5 rounded-full blur-3xl"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <!-- Kolom Gambar -->
+                <div class="w-full md:w-1/2 relative" data-aos="fade-right">
+                    <div class="absolute inset-0 border-2 border-coffee rounded-lg transform translate-x-4 translate-y-4 z-0"></div>
+                    <img src="https://images.unsplash.com/photo-1442512595331-e89e7385a861?auto=format&fit=crop&w=800&q=80" alt="Barista Story" class="relative z-10 rounded-lg shadow-2xl w-full object-cover">
+                </div>
+                
+                <!-- Kolom Teks -->
+                <div class="w-full md:w-1/2" data-aos="fade-left">
+                    <h4 class="text-coffee font-bold tracking-widest uppercase mb-3 flex items-center gap-2">
+                        <span class="w-10 h-[1px] bg-coffee"></span> Tentang Kami
+                    </h4>
+                    <h2 class="text-4xl md:text-5xl font-bold text-dark mb-6 font-serif leading-tight">Filosofi Di Balik <br> Setiap Tetes</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">
+                        Kopi Senja lahir dari kecintaan kami terhadap aroma dan rasa kopi asli Indonesia. Kami percaya bahwa kopi bukan sekadar minuman, tapi sebuah cerita yang menghubungkan petani, barista, dan penikmatnya.
+                    </p>
+                    <p class="text-gray-600 mb-10 leading-relaxed text-lg">
+                        Visi kami adalah menyajikan kopi berkualitas tinggi dengan suasana yang hangat dan nyaman, tempat di mana ide-ide besar lahir dan percakapan bermakna terjadi.
+                    </p>
+                    
+                    <!-- Statistik -->
+                    <div class="grid grid-cols-2 gap-8 border-t border-gray-300 pt-8">
+                        <div>
+                            <span class="block text-4xl font-bold text-coffee font-serif">50+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Varian Kopi</span>
+                        </div>
+                        <div>
+                            <span class="block text-4xl font-bold text-coffee font-serif">1k+</span>
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Pelanggan Puas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FEATURES SECTION (Keunggulan) ================= -->
+    <section id="features" class="py-20 bg-dark relative border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h4 class="text-coffee font-bold tracking-widest uppercase mb-2">Kenapa Memilih Kami?</h4>
+                <h2 class="text-3xl md:text-4xl font-bold text-white font-serif">Pengalaman Kopi Terbaik</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1: Biji Kopi -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-coffee/50 transition-all duration-300 group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-coffee/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-coffee transition-colors">
+                        <i data-lucide="bean" class="w-8 h-8 text-coffee group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Biji Kopi Premium</h3>
+                    <p class="text-gray-400">Kami hanya menggunakan biji kopi pilihan terbaik dari petani lokal Indonesia yang diproses dengan standar tinggi.</p>
+                </div>
+                
+                <!-- Feature 2: Barista -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-coffee/50 transition-all duration-300 group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-coffee/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-coffee transition-colors">
+                        <i data-lucide="award" class="w-8 h-8 text-coffee group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Barista Ahli</h3>
+                    <p class="text-gray-400">Diramu oleh barista profesional yang telah bersertifikat dan memiliki passion tinggi dalam dunia kopi.</p>
+                </div>
+                
+                <!-- Feature 3: Tempat -->
+                <div class="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-coffee/50 transition-all duration-300 group hover:-translate-y-2" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-coffee/20 rounded-full flex items-center justify-center mb-6 group-hover:bg-coffee transition-colors">
+                        <i data-lucide="armchair" class="w-8 h-8 text-coffee group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Tempat Nyaman</h3>
+                    <p class="text-gray-400">Suasana yang cozy, tenang, dan estetik, cocok untuk bekerja, bersantai, atau berkumpul bersama teman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MENU SECTION (Daftar Menu) ================= -->
+    <section id="menu" class="py-24 bg-dark text-cream relative border-t border-white/5">
+        <!-- Partikel Melayang (Reuse) -->
+        <div class="floating-container opacity-30">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 max-w-2xl mx-auto" data-aos="fade-up">
+                <h4 class="text-coffee font-bold tracking-widest uppercase mb-3">Menu Favorit</h4>
+                <h2 class="text-4xl md:text-5xl font-bold text-white font-serif mb-4">Pilihan Terbaik Kami</h2>
+                <div class="w-24 h-1 bg-coffee mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- KARTU MENU 1: Espresso -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-xl group hover:shadow-coffee/20" data-aos="fade-up" data-aos-delay="0">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Espresso">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute top-4 right-4 bg-coffee/90 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Strong</div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Espresso</h3>
+                            <span class="text-xl text-coffee font-bold">18K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Full strong taste, single shot pure coffee.</p>
+                        <button onclick="openPaymentModal('Espresso', 18000, 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(111,78,55,0.4)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 2: Cappuccino (Best Seller) -->
+                <div class="bg-white/5 backdrop-blur-sm border-2 border-coffee/30 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-2xl relative group hover:shadow-coffee/30" data-aos="fade-up" data-aos-delay="100">
+                    <div class="absolute top-0 left-0 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold px-6 py-1 rounded-br-2xl z-20 shadow-lg">BEST SELLER</div>
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Cappuccino">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-gradient-to-b from-transparent to-black/20">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Cappuccino</h3>
+                            <span class="text-xl text-coffee font-bold">25K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Espresso, steamed milk, and thick foam.</p>
+                        <button onclick="openPaymentModal('Cappuccino', 25000, 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_14px_0_rgba(111,78,55,0.39)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 3: Latte -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-xl group hover:shadow-coffee/20" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Caffe Latte">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Caffe Latte</h3>
+                            <span class="text-xl text-coffee font-bold">28K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Espresso with plenty of steamed milk.</p>
+                        <button onclick="openPaymentModal('Caffe Latte', 28000, 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(111,78,55,0.4)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 4: Caramel Macchiato (Best Seller) -->
+                <div class="bg-white/5 backdrop-blur-sm border-2 border-coffee/30 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-2xl relative group hover:shadow-coffee/30" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute top-0 left-0 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold px-6 py-1 rounded-br-2xl z-20 shadow-lg">BEST SELLER</div>
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1485808191679-5f8c7c8f3194?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Caramel Macchiato">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative bg-gradient-to-b from-transparent to-black/20">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Caramel Macchiato</h3>
+                            <span class="text-xl text-coffee font-bold">29K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Espresso with vanilla syrup, milk, and caramel drizzle.</p>
+                        <button onclick="openPaymentModal('Caramel Macchiato', 29000, 'https://images.unsplash.com/photo-1485808191679-5f8c7c8f3194?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_14px_0_rgba(111,78,55,0.39)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 5: Kopi Susu Aren (Popular) -->
+                <div class="bg-white/5 backdrop-blur-sm border-2 border-coffee/30 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-2xl relative group hover:shadow-coffee/30" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 left-0 bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-bold px-6 py-1 rounded-br-2xl z-20 shadow-lg">POPULAR</div>
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1626016160897-f04bf4669f69?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Kopi Susu Gula Aren">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Kopi Susu Aren</h3>
+                            <span class="text-xl text-coffee font-bold">22K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Signature blend with palm sugar sweetness.</p>
+                        <button onclick="openPaymentModal('Kopi Susu Aren', 22000, 'https://images.unsplash.com/photo-1626016160897-f04bf4669f69?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_14px_0_rgba(111,78,55,0.39)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 6: Americano -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-xl group hover:shadow-coffee/20" data-aos="fade-up" data-aos-delay="500">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551030173-122f528eb384?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Americano">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Americano</h3>
+                            <span class="text-xl text-coffee font-bold">20K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Espresso diluted with hot water.</p>
+                        <button onclick="openPaymentModal('Americano', 20000, 'https://images.unsplash.com/photo-1551030173-122f528eb384?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(111,78,55,0.4)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 7: Croissant -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-xl group hover:shadow-coffee/20" data-aos="fade-up" data-aos-delay="600">
+                     <div class="absolute top-0 left-0 bg-coffee/80 text-white text-xs font-bold px-4 py-1 rounded-br-xl z-20">SNACK</div>
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f40388085?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Croissant">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Butter Croissant</h3>
+                            <span class="text-xl text-coffee font-bold">15K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Flaky, buttery, and freshly baked.</p>
+                        <button onclick="openPaymentModal('Butter Croissant', 15000, 'https://images.unsplash.com/photo-1555507036-ab1f40388085?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(111,78,55,0.4)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KARTU MENU 8: Donut -->
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:-translate-y-3 transition-all duration-500 shadow-xl group hover:shadow-coffee/20" data-aos="fade-up" data-aos-delay="700">
+                    <div class="absolute top-0 left-0 bg-coffee/80 text-white text-xs font-bold px-4 py-1 rounded-br-xl z-20">SNACK</div>
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Donut">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    </div>
+                    <div class="p-6 relative">
+                        <div class="flex justify-between items-end mb-3">
+                            <h3 class="text-2xl font-bold text-white font-serif">Glazed Donut</h3>
+                            <span class="text-xl text-coffee font-bold">12K</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 border-b border-white/10 pb-4">Classic sweet treat for your coffee.</p>
+                        <button onclick="openPaymentModal('Glazed Donut', 12000, 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80')" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-3 px-4 rounded-xl transition-all duration-300 flex items-center justify-center gap-2 group-hover:shadow-[0_0_20px_rgba(111,78,55,0.4)]">
+                            <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pesan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+             
+             <!-- Link Lihat Menu Lengkap -->
+             <div class="text-center mt-12" data-aos="fade-up">
+                 <a href="#" class="inline-flex items-center gap-2 text-coffee font-bold border-b-2 border-coffee pb-1 hover:text-white hover:border-white transition-colors">
+                     Lihat Menu Lengkap <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                 </a>
+             </div>
+        </div>
+    </section>
+
+    <!-- ================= OPERATIONAL HOURS SECTION (Jam Operasional) ================= -->
+    <section class="py-24 bg-coffee text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-fixed bg-[url('https://images.unsplash.com/photo-1559525839-b184a4d6d519?auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center opacity-10"></div>
+        <div class="absolute inset-0 bg-coffee/80"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-10 font-serif" data-aos="fade-down">Jam Operasional</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 transform hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="0">
+                    <i data-lucide="clock" class="w-10 h-10 mx-auto mb-4 text-cream/70"></i>
+                    <h3 class="text-xl font-bold mb-2">Senin - Jumat</h3>
+                    <p class="text-3xl font-light text-cream">08:00 - 22:00</p>
+                </div>
+                <!-- Highlight Box Sabtu -->
+                <div class="bg-white/20 backdrop-blur-md p-10 rounded-2xl border border-white/40 transform md:-translate-y-4 shadow-2xl relative" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute -top-4 -right-4 bg-cream text-coffee text-xs font-bold px-3 py-1 rounded-full animate-bounce">Weekend Vibe!</div>
+                    <i data-lucide="clock" class="w-12 h-12 mx-auto mb-4 text-cream"></i>
+                    <h3 class="text-2xl font-bold mb-2">Sabtu</h3>
+                    <p class="text-4xl font-bold text-cream">09:00 - 23:00</p>
+                    <p class="text-sm mt-3 text-cream/80">Live Music Available</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20 transform hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <i data-lucide="clock" class="w-10 h-10 mx-auto mb-4 text-cream/70"></i>
+                    <h3 class="text-xl font-bold mb-2">Minggu</h3>
+                    <p class="text-3xl font-light text-cream">09:00 - 21:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= RESERVATION SECTION (Reservasi Meja) ================= -->
+    <section id="reservation" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0">
+             <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80" alt="Restaurant Interior" class="w-full h-full object-cover">
+             <div class="absolute inset-0 bg-dark/80"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl mx-auto bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-white/20 shadow-2xl" data-aos="zoom-in">
+                <div class="text-center mb-10">
+                    <h4 class="text-coffee font-bold tracking-widest uppercase mb-3">Booking</h4>
+                    <h2 class="text-3xl md:text-5xl font-bold text-white font-serif">Reservasi Meja</h2>
+                    <p class="text-gray-300 mt-4">Amankan tempat ternyaman untuk momen spesialmu.</p>
+                </div>
+
+                <form id="reservation-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Input Nama -->
+                        <div class="group">
+                            <label class="block text-gray-300 text-sm font-bold mb-2 ml-1">Nama Lengkap</label>
+                            <div class="relative">
+                                <i data-lucide="user" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-coffee transition-colors"></i>
+                                <input type="text" id="res-name" required placeholder="John Doe" class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-4 pl-12 pr-4 focus:outline-none focus:border-coffee focus:bg-white/10 transition-all placeholder-gray-500">
+                            </div>
+                        </div>
+
+                        <!-- Input Jumlah Orang -->
+                        <div class="group">
+                            <label class="block text-gray-300 text-sm font-bold mb-2 ml-1">Jumlah Orang</label>
+                            <div class="relative">
+                                <i data-lucide="users" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-coffee transition-colors"></i>
+                                <input type="number" id="res-pax" min="1" required placeholder="2 Orang" class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-4 pl-12 pr-4 focus:outline-none focus:border-coffee focus:bg-white/10 transition-all placeholder-gray-500">
+                            </div>
+                        </div>
+
+                        <!-- Input Tanggal -->
+                        <div class="group">
+                            <label class="block text-gray-300 text-sm font-bold mb-2 ml-1">Tanggal</label>
+                            <div class="relative">
+                                <i data-lucide="calendar" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-coffee transition-colors"></i>
+                                <input type="date" id="res-date" required class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-4 pl-12 pr-4 focus:outline-none focus:border-coffee focus:bg-white/10 transition-all placeholder-gray-500 [color-scheme:dark]">
+                            </div>
+                        </div>
+
+                        <!-- Input Jam -->
+                        <div class="group">
+                            <label class="block text-gray-300 text-sm font-bold mb-2 ml-1">Jam</label>
+                            <div class="relative">
+                                <i data-lucide="clock" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-coffee transition-colors"></i>
+                                <input type="time" id="res-time" required class="w-full bg-white/5 border border-white/10 text-white rounded-xl py-4 pl-12 pr-4 focus:outline-none focus:border-coffee focus:bg-white/10 transition-all placeholder-gray-500 [color-scheme:dark]">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display Total Deposit -->
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex justify-between items-center mt-6">
+                        <div>
+                            <p class="text-gray-400 text-sm">Estimasi Deposit (Rp 50.000 / orang)</p>
+                            <p class="text-xs text-gray-500">*Dibayarkan saat konfirmasi via WhatsApp</p>
+                        </div>
+                        <h3 id="res-total" class="text-2xl font-bold text-coffee font-serif">Rp 50.000</h3>
+                    </div>
+
+                    <!-- Tombol Submit Reservasi -->
+                    <button type="submit" class="w-full bg-coffee hover:bg-white hover:text-coffee text-white font-bold py-5 rounded-xl transition-all duration-300 shadow-xl shadow-coffee/20 transform hover:-translate-y-1 mt-8 text-lg flex items-center justify-center gap-2">
+                        Reservasi Sekarang <i data-lucide="check-circle" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= LOCATION & CONTACT SECTION (Lokasi) ================= -->
+    <section id="location" class="py-24 bg-cream relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-0 bg-white rounded-3xl shadow-2xl overflow-hidden" data-aos="zoom-in">
+                <!-- Google Maps (Iframe) -->
+                <div class="w-full lg:w-1/2 h-96 lg:h-auto min-h-[400px] relative">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126916.66698947514!2d106.77258356391696!3d-6.242967156943141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3c2b8c4c81b%3A0x334a123d456789!2zSmFrYXJ0YSwgSW5kb25lc2lh!5e0!3m2!1sen!2sus!4v1689234567890!5m2!1sen!2sus" width="100%" height="100%" style="border:0; filter: grayscale(100%) contrast(1.2);" allowfullscreen="" loading="lazy"></iframe>
+                    <div class="absolute top-0 right-0 bg-white/90 p-4 rounded-bl-2xl shadow-lg backdrop-blur-sm">
+                        <p class="text-coffee font-bold text-sm flex items-center gap-1"><i data-lucide="map-pin" class="w-4 h-4"></i> Jakarta Selatan</p>
+                    </div>
+                </div>
+                
+                <!-- Info Kontak -->
+                <div class="w-full lg:w-1/2 p-12 lg:p-16 flex flex-col justify-center bg-gray-50">
+                    <h2 class="text-4xl font-bold text-dark mb-8 font-serif">Kunjungi Kami</h2>
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <div class="bg-coffee p-4 rounded-full text-white shadow-lg group-hover:bg-dark transition-colors">
+                                <i data-lucide="map-pin" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-1">Alamat</h3>
+                                <p class="text-gray-600 group-hover:text-coffee transition-colors">Jl. Kopi Nikmat No. 123, Jakarta Selatan</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <div class="bg-coffee p-4 rounded-full text-white shadow-lg group-hover:bg-dark transition-colors">
+                                <i data-lucide="phone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-1">WhatsApp</h3>
+                                <p class="text-gray-600 group-hover:text-coffee transition-colors mb-2">+62 812 3456 7890</p>
+                                <a href="#" class="inline-block px-4 py-2 text-xs font-bold uppercase tracking-wider border border-coffee text-coffee rounded-full hover:bg-coffee hover:text-white transition-all">Chat Sekarang</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 group cursor-pointer">
+                            <div class="bg-coffee p-4 rounded-full text-white shadow-lg group-hover:bg-dark transition-colors">
+                                <i data-lucide="instagram" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-dark mb-1">Instagram</h3>
+                                <p class="text-gray-600 group-hover:text-coffee transition-colors">@kopisenja_official</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER SECTION (Bagian Bawah) ================= -->
+    <footer class="bg-dark text-white pt-20 pb-8 border-t border-white/5 relative overflow-hidden">
+        <!-- Dekorasi Footer -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-coffee/5 rounded-full blur-3xl"></div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Kolom Brand -->
+                <div class="md:col-span-1">
+                    <h2 class="text-3xl font-bold text-coffee mb-6 font-serif flex items-center gap-2">
+                        <i data-lucide="coffee" class="w-8 h-8"></i> KOPI SENJA
+                    </h2>
+                    <p class="text-gray-400 mb-6">Menyeduh cerita dan kehangatan dalam setiap cangkir kopi terbaik untuk menemani harimu.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="bg-white/5 hover:bg-coffee p-2 rounded-full transition-colors text-white"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-white/5 hover:bg-coffee p-2 rounded-full transition-colors text-white"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-white/5 hover:bg-coffee p-2 rounded-full transition-colors text-white"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Kolom Navigasi -->
+                <div>
+                    <h3 class="text-xl font-bold text-white mb-6 font-serif">Navigasi</h3>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#home" class="hover:text-coffee transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-coffee transition-colors">About Us</a></li>
+                        <li><a href="#menu" class="hover:text-coffee transition-colors">Menu</a></li>
+                        <li><a href="#location" class="hover:text-coffee transition-colors">Location</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Kolom Newsletter -->
+                <div class="md:col-span-2">
+                    <h3 class="text-xl font-bold text-white mb-6 font-serif">Berlangganan Info</h3>
+                    <p class="text-gray-400 mb-4">Dapatkan info promo menarik dan menu terbaru langsung ke email Anda.</p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Masukkan email Anda" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:border-coffee focus:outline-none text-white placeholder-gray-500">
+                        <button type="button" class="bg-coffee hover:bg-white hover:text-coffee text-white font-bold px-6 py-3 rounded-lg transition-all duration-300">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Kopi Senja. Made with <i data-lucide="heart" class="w-3 h-3 text-red-500 inline fill-red-500"></i> by Antigravity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= PAYMENT MODAL (Pop-up Pembayaran) ================= -->
+    <div id="payment-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center">
+        <!-- Backdrop Blur (Latar belakang gelap) -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity" id="modal-backdrop"></div>
+        
+        <!-- Konten Modal -->
+        <div class="bg-white rounded-3xl p-8 w-full max-w-md relative animate-fade-in shadow-2xl z-10 m-4 border-4 border-white">
+            <button id="close-modal" class="absolute top-4 right-4 bg-gray-100 p-2 rounded-full text-gray-500 hover:bg-red-50 hover:text-red-500 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center">
+                <h3 class="text-2xl font-bold text-dark mb-6 font-serif border-b pb-4">Konfirmasi Pesanan</h3>
+                <div class="relative inline-block">
+                    <img id="modal-img" src="" alt="Menu Item" class="w-32 h-32 object-cover rounded-full mx-auto mb-4 border-4 border-coffee shadow-lg">
+                    <div class="absolute bottom-2 right-0 bg-coffee text-white text-xs font-bold px-2 py-1 rounded-full shadow-md">Fresh</div>
+                </div>
+                
+                <h4 id="modal-title" class="text-xl font-bold text-dark mb-1">Nama Menu</h4>
+                <p id="modal-price" class="text-coffee font-semibold text-lg mb-6">Rp 0</p>
+                
+                <!-- Kontrol Jumlah -->
+                <div class="flex items-center justify-center gap-4 mb-8 bg-gray-50 p-3 rounded-xl inline-flex w-full">
+                    <span class="text-gray-600 font-medium">Jumlah:</span>
+                    <button id="decrease-qty" class="w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-coffee hover:text-white transition-colors">-</button>
+                    <input type="number" id="quantity" min="1" value="1" class="w-12 text-center bg-transparent font-bold border-none focus:ring-0 p-0">
+                    <button id="increase-qty" class="w-8 h-8 rounded-full bg-white border border-gray-300 flex items-center justify-center hover:bg-coffee hover:text-white transition-colors">+</button>
+                </div>
+
+                <!-- Pilihan Metode Pembayaran -->
+                <div class="mb-6 text-left">
+                    <label class="block text-gray-600 text-sm font-bold uppercase tracking-wider mb-3">Metode Pembayaran:</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="relative border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-coffee transition-all has-[:checked]:border-coffee has-[:checked]:bg-coffee/5 has-[:checked]:shadow-md">
+                            <input type="radio" name="payment-method" value="qris" class="hidden" checked>
+                            <div class="flex flex-col items-center gap-2">
+                                <i data-lucide="qr-code" class="w-6 h-6 text-dark"></i>
+                                <span class="text-sm font-bold text-dark">QRIS</span>
+                            </div>
+                            <div class="absolute top-2 right-2 text-coffee hidden has-[:checked]:block"><i data-lucide="check-circle-2" class="w-4 h-4"></i></div>
+                        </label>
+                        <label class="relative border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-coffee transition-all has-[:checked]:border-coffee has-[:checked]:bg-coffee/5 has-[:checked]:shadow-md">
+                            <input type="radio" name="payment-method" value="cash" class="hidden">
+                            <div class="flex flex-col items-center gap-2">
+                                <i data-lucide="banknote" class="w-6 h-6 text-dark"></i>
+                                <span class="text-sm font-bold text-dark">Tunai</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bagian QRIS -->
+                <div id="qris-section" class="mb-6 p-4 bg-gray-50 rounded-xl border border-dashed border-gray-300 text-center animate-fade-in">
+                    <p class="text-xs text-gray-500 mb-3 uppercase tracking-wide">Scan QRIS untuk membayar</p>
+                    <div class="bg-white p-2 inline-block rounded-lg shadow-sm">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=PembayaranKopiSenja" alt="QRIS Code" class="w-32 h-32">
+                    </div>
+                </div>
+
+                <!-- Bagian Tunai -->
+                <div id="cash-section" class="hidden mb-6 p-4 bg-amber-50 text-amber-800 rounded-xl text-sm border border-amber-200 flex items-start gap-2 animate-fade-in">
+                    <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                    <span>Bayar langsung di kasir. Tunjukkan pesanan ini kepada kasir kami.</span>
+                </div>
+
+                <!-- Tombol Konfirmasi -->
+                <div class="border-t border-gray-100 pt-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-gray-500 text-sm">Total Pembayaran</span>
+                        <h5 id="total-price" class="text-2xl font-bold text-coffee">Rp 0</h5>
+                    </div>
+                    <button id="pay-btn" class="w-full bg-coffee hover:bg-dark text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-xl shadow-coffee/30 transform hover:-translate-y-1 flex justify-center items-center gap-2">
+                        <span>Konfirmasi & Bayar</span>
+                         <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Konfigurasi Tailwind & Animasi (Dimuat di akhir untuk performa) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        coffee: {
+                            DEFAULT: '#6F4E37',
+                            light: '#8B5E3C',
+                            dark: '#4A3424',
+                        },
+                        cream: '#F5EBDD',
+                        dark: '#1F1F1F',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    },
+                    animation: {
+                        'scale-slow': 'scale 10s linear infinite alternate',
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                    },
+                    keyframes: {
+                        scale: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Integrasi JS: AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Script Kustom (script.js) -->
+    <script src="script.js"></script>
+</body>
+</html>
